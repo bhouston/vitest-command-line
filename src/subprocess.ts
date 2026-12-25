@@ -29,10 +29,12 @@ export async function runSubprocessCommand<TContext>(
     let forceKillTimer: NodeJS.Timeout | undefined;
     let timeoutId: NodeJS.Timeout | undefined;
 
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- undefined when spawn fails (e.g. EMFILE)
     child.stdout?.on('data', (chunk: Buffer | string) => {
       capture.append('stdout', chunk);
     });
 
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- undefined when spawn fails (e.g. EMFILE)
     child.stderr?.on('data', (chunk: Buffer | string) => {
       capture.append('stderr', chunk);
     });

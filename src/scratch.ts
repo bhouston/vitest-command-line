@@ -175,6 +175,7 @@ export class ScratchDirectory extends ScratchEntry implements AsyncDisposable {
 
   async file(input: ScratchFileInput = {}): Promise<ScratchFile> {
     const options = normalizeFileInput(input);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates JavaScript callers
     if (options.touch && 'content' in options && options.content !== undefined) {
       throw new Error('ScratchDirectory.file() does not allow both "content" and "touch".');
     }
