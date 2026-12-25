@@ -93,12 +93,7 @@ function resolvePathLike(received: unknown, matcherName: string): string {
   if (typeof received === 'string') {
     return received;
   }
-  if (
-    typeof received === 'object' &&
-    received !== null &&
-    'path' in received &&
-    typeof (received).path === 'string'
-  ) {
+  if (typeof received === 'object' && received !== null && 'path' in received && typeof received.path === 'string') {
     return (received as { path: string }).path;
   }
   throw new TypeError(`${matcherName} expected a string path or an object with a string "path" property.`);
