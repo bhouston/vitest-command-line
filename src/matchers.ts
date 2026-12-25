@@ -93,12 +93,7 @@ function resolvePathLike(received: unknown, matcherName: string): string {
   if (typeof received === 'string') {
     return received;
   }
-  if (
-    typeof received === 'object' &&
-    received !== null &&
-    'path' in received &&
-    typeof (received as { path: unknown }).path === 'string'
-  ) {
+  if (typeof received === 'object' && received !== null && 'path' in received && typeof received.path === 'string') {
     return (received as { path: string }).path;
   }
   throw new TypeError(`${matcherName} expected a string path or an object with a string "path" property.`);
@@ -291,10 +286,8 @@ export const commandLineMatchers: CommandLineMatchers = {
     const stats = getPathStats(path);
     const pass = isRegularFile(stats) && stats.size > 0;
     let actual: number | null | 'not-a-file' = null;
-    if (isRegularFile(stats)) {
-      actual = stats.size;
-    } else if (stats !== null) {
-      actual = 'not-a-file';
+    if (stats !== null) {
+      actual = stats.isFile() ? stats.size : 'not-a-file';
     }
     return {
       pass,
